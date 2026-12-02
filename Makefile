@@ -1,16 +1,22 @@
 include .env
 export PROJECT_ROOT=${shell pwd}
 
-env-up:
+.DEFAULT_GOAL := help
+
+
+env-up: ## Запустить окружение проекта
 	@docker compose up -d postgres
 
-env-port-forward:
+env-down: ## Завершить работу окружений проекта
+	@docker compose down postgres
+
+env-port-forward: ## Открыть порты сервисов окружения
 	@docker compose up -d port-forwarder
 
-env-port-forward-close:
+env-port-forward-close: ## Закрыть порты сервисов окружения
 	@docker compose down port-forwarder
 
-env-cleanup:
+env-cleanup: ## Очистить окружение проекта
 	@read -p "Delete all docker volumes files? [y/N]: " ans; \
 	if [ "$$ans" = "y" ]; then \
 		docker compose down && \
@@ -20,7 +26,7 @@ env-cleanup:
 		echo "Cleanup cancel"; \
 	fi
 
-log-cleanup:
+log-cleanup: ## Очистить директорию с логами
 	@read -p "Clean dir logs with files? [y/N]: " ans; \
 	if [ "$$ans" = "y" ]; then \
 		sudo rm -rf ${PROJECT_ROOT}/out/logs && \
@@ -29,7 +35,7 @@ log-cleanup:
 		echo "Clean canceled"; \
 	fi
 
-migrate-create:
+migrate-create: ## Создать миграцию. Пример: make migrate-create seq=1
 	@if [ -z "$(seq)" ]; then \
 		echo "A valid 'seq' parameter is missing. Example: make migrate-create seq=1"; \
 		exit 1; \
@@ -41,7 +47,7 @@ migrate-create:
 	-dir /migrations \
 	-seq "$(seq)"
 
-migrate-action:
+migrate-action: ## Запустить миграцию по action. Пример: make migrate-action action=up
 	@if [ -z "$(action)" ]; then \
 		echo "A valid 'action' parameter is missing. Example: make migrate-action action=up"; \
 		exti 1; \
@@ -51,10 +57,14 @@ migrate-action:
 		-database postgres://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@postgres:5432/$(POSTGRES_DB)?sslmode=disable \
 		"$(action)"
 
-migrate-up:
+migrate-up: ## Запустить миграцию
 	@make migrate-action action=up
 
-migrate-down:
+migrate-down: ## Откатить миграцию
 	@make migrate-action action=down
 
-
+help: ## Показать справку по make командам
+	@echo "=== Управление проектом ==="
+	@echo ""
+	@echo "Доступные команды:"
+	@awk 'BEGIN {FS = ":.*?## "} /^[a-zA-Z_-]+:.*?## / {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
