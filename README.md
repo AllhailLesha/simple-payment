@@ -74,9 +74,9 @@ Repository → Service → HTTP Handler
 │   │       ├── server/          # HTTPServer, APIVersionRouter, Route
 │   │       └── types/           # Nullable[T] с UnmarshalJSON для PATCH-запросов
 │   └── features/                # Бизнес-фичи приложения
-│       ├── users/               # CRUD задач
-│       ├── wallet/              # CRUD пользователей
-│       └── transactions/        # Статистика по задачам
+│       ├── users/               # CRUD пользователей
+│       ├── wallet/              # CRUD кошельков
+│       └── transactions/        # Операции переводов
 ├── migrations/                  # SQL-миграции (golang-migrate)
 ├── docs/                        # Автогенерированная Swagger-документация
 ├── docker-compose.yaml          # Локальная инфраструктура (PostgreSQL, etc.)
