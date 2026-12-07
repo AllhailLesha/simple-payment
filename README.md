@@ -62,7 +62,7 @@ Repository → Service → HTTP Handler
 ├── internal/
 │   ├── core/                    # Общие компоненты, не зависящие от фич
 │   │   ├── config/              # Общая конфигурация приложения
-│   │   ├── domain/              # Доменные сущности: User, Wallet, Transactions, File, Nullable
+│   │   ├── domain/              # Доменные сущности: User, Wallet, Transactions, LedgerEntries, Nullable
 │   │   ├── errors/              # Sentinel-ошибки: ErrNotFound, ErrConflict, ErrInvalidArgument
 │   │   ├── logger/              # Структурированный логгер (zap) + паттерн «logger in context»
 │   │   └── repository/

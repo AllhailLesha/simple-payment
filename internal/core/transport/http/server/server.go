@@ -1,0 +1,71 @@
+package core_http_server
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"net/http"
+	core_logger "simple-payment/internal/core/logger"
+
+	"go.uber.org/zap"
+)
+
+type HTTPServer struct {
+	mux    *http.ServeMux
+	log    *core_logger.Logger
+	config Config
+}
+
+func NewHTTPServer(log *core_logger.Logger, config Config) *HTTPServer {
+	return &HTTPServer{
+		mux:    http.NewServeMux(),
+		log:    log,
+		config: config,
+	}
+}
+
+func (s *HTTPServer) Run(ctx context.Context) error {
+	// Регистрация Middleware
+
+	server := http.Server{
+		Addr: s.config.Addr,
+	}
+
+	ch := make(chan error, 1)
+
+	go func() {
+		defer close(ch)
+
+		s.log.Info("Start HTTP Server: ", zap.String("addr", server.Addr))
+
+		err := server.ListenAndServe()
+
+		if !errors.Is(err, http.ErrServerClosed) {
+			ch <- err
+		}
+	}()
+
+	select {
+	case err := <-ch:
+		// Сервер завершил свою работу с ошибкой
+		if err != nil {
+			return fmt.Errorf("Listen and serve HTTP: %w", err)
+		}
+	case <-ctx.Done():
+		// Сигнал завершения работы программы. Выполняем graceful shutdown
+		s.log.Warn("Shutdown HTTP server")
+
+		shutdownCtx, cancel := context.WithTimeout(context.Background(), s.config.ShutDownTimeout)
+		defer cancel()
+
+		if err := server.Shutdown(shutdownCtx); err != nil {
+			_ = server.Close()
+
+			return fmt.Errorf("Shutdown http server: %w", err)
+		}
+
+		s.log.Warn("HTTP server stopped")
+	}
+
+	return nil
+}
