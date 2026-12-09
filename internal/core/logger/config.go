@@ -3,6 +3,7 @@ package core_logger
 import (
 	"fmt"
 
+	"github.com/joho/godotenv"
 	"github.com/kelseyhightower/envconfig"
 )
 
@@ -15,6 +16,8 @@ type Config struct {
 }
 
 func NewConfig() (Config, error) {
+	_ = godotenv.Load()
+
 	var config Config
 
 	if err := envconfig.Process("LOGGER", &config); err != nil {

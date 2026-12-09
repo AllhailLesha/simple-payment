@@ -6,7 +6,7 @@ import (
 	"os/signal"
 	core_config "simple-payment/internal/core/config"
 	core_logger "simple-payment/internal/core/logger"
-	core_pgx_pool "simple-payment/internal/core/repository/postgres-pool/pgx"
+	core_http_middleware "simple-payment/internal/core/transport/http/middleware"
 	core_http_server "simple-payment/internal/core/transport/http/server"
 	"syscall"
 	"time"
@@ -29,12 +29,12 @@ func main() {
 	loggerConfig := core_logger.NewConfigMust()
 	logger, err := core_logger.NewLogger(loggerConfig)
 	if err != nil {
-		fmt.Println("create new logger: %w", err)
+		fmt.Println("create new logger: ", err)
 	}
 
 	// TODO: Создать пулл соединений для PostgreSQL через библиотеку pgx
-	postgresConfig := core_pgx_pool.NewConfigMust()
-	postgresPool, err := core_pgx_pool.NewPool(ctx, postgresConfig)
+	// postgresConfig := core_pgx_pool.NewConfigMust()
+	// postgresPool, err := core_pgx_pool.NewPool(ctx, postgresConfig)
 
 	if err != nil {
 		logger.Fatal("Failed to init postgres pool connection: %w", zap.Error(err))
@@ -47,7 +47,14 @@ func main() {
 	// TODO: Сбор http сервера с Middleware
 	// ( CORS -> Request_id -> Logger -> Trace -> Panic )
 	httpServerConfig := core_http_server.NewConfigMust()
-	httpServer := core_http_server.NewHTTPServer(logger, httpServerConfig)
+	httpServer := core_http_server.NewHTTPServer(
+		logger,
+		httpServerConfig,
+		core_http_middleware.RequestID(),
+		core_http_middleware.Logger(logger),
+		core_http_middleware.Trace(),
+		core_http_middleware.Panic(),
+	)
 
 	// TODO: Регистрация роутеров
 

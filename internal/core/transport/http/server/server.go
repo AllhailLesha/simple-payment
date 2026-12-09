@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net/http"
 	core_logger "simple-payment/internal/core/logger"
+	core_http_middleware "simple-payment/internal/core/transport/http/middleware"
 
 	"go.uber.org/zap"
 )
@@ -14,21 +15,27 @@ type HTTPServer struct {
 	mux    *http.ServeMux
 	log    *core_logger.Logger
 	config Config
+
+	middleware []core_http_middleware.Middleware
 }
 
-func NewHTTPServer(log *core_logger.Logger, config Config) *HTTPServer {
+func NewHTTPServer(log *core_logger.Logger, config Config, m ...core_http_middleware.Middleware) *HTTPServer {
 	return &HTTPServer{
 		mux:    http.NewServeMux(),
 		log:    log,
 		config: config,
+
+		middleware: m,
 	}
 }
 
 func (s *HTTPServer) Run(ctx context.Context) error {
 	// Регистрация Middleware
+	mux := core_http_middleware.ChainMiddleware(s.mux, s.middleware...)
 
 	server := http.Server{
-		Addr: s.config.Addr,
+		Addr:    s.config.Addr,
+		Handler: mux,
 	}
 
 	ch := make(chan error, 1)

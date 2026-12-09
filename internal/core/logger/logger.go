@@ -57,13 +57,11 @@ func NewLogger(config Config) (*Logger, error) {
 
 	zapEncoder := zapcore.NewConsoleEncoder(zapConfig)
 
-	// Пишем логи одновременно в stdout и в file
 	core := zapcore.NewTee(
 		zapcore.NewCore(zapEncoder, zapcore.AddSync(os.Stdout), zapLvl),
 		zapcore.NewCore(zapEncoder, zapcore.AddSync(logFile), zapLvl),
 	)
 
-	// Добавляет к каждому сообщению имя файла и строку
 	zapLogger := zap.New(core, zap.AddCaller())
 
 	return &Logger{
