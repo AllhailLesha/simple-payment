@@ -76,3 +76,15 @@ func (s *HTTPServer) Run(ctx context.Context) error {
 
 	return nil
 }
+
+func (s *HTTPServer) RegisterAPIRouter(
+	apiRouter ...*APIVersionRouter,
+) {
+	for _, router := range apiRouter {
+		handlers := router.Handlers()
+
+		for pattern, handler := range handlers {
+			s.mux.Handle(pattern, handler)
+		}
+	}
+}

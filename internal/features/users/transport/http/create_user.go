@@ -22,7 +22,7 @@ func (h *UsersHTTPHandler) CreateUser(rw http.ResponseWriter, r *http.Request) {
 	// получаем и валидируем параметры, из тела запроса
 	var createUserRequest CreateUserRequest
 
-	if err := core_http_request.DecodeAndValidateRequest(r, createUserRequest); err != nil {
+	if err := core_http_request.DecodeAndValidateRequest(r, &createUserRequest); err != nil {
 		responseHandler.ErrorResponse(err, "failed to decode and validate request body")
 		return
 	}

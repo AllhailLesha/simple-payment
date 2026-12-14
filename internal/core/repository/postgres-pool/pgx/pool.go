@@ -25,7 +25,7 @@ type Pool struct {
 // Создаем и тут же проверяем пулл соединений к postgres
 func NewPool(ctx context.Context, config Config) (*Pool, error) {
 	connectionString := fmt.Sprintf(
-		"postgres://%s:%s@%s:%s/%s?sslmode=disabled",
+		"postgres://%s:%s@%s:%s/%s?sslmode=disable",
 		config.User,
 		config.Password,
 		config.Host,

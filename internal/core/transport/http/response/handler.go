@@ -32,6 +32,10 @@ func (h *HTTPResponseHandler) JSONResponse(responseBody any, statusCode int) {
 	}
 }
 
+func (h *HTTPResponseHandler) NoContentResponse() {
+	h.rw.WriteHeader(http.StatusNoContent)
+}
+
 // PanicResponse -- формирует ответ со статус кодом 500 при перехвате паники
 // Перехват паники происходит в Middleware PanicMiddleware
 func (h *HTTPResponseHandler) PanicResponse(p any, msg string) {
@@ -89,7 +93,7 @@ func (h *HTTPResponseHandler) errorResponse(
 	statusCode int,
 ) {
 	response := ErrorResponse{
-		Error: err,
+		Error: err.Error(),
 		Msg:   msg,
 	}
 

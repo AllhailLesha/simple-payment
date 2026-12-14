@@ -6,8 +6,12 @@ import (
 	"os/signal"
 	core_config "simple-payment/internal/core/config"
 	core_logger "simple-payment/internal/core/logger"
+	core_pgx_pool "simple-payment/internal/core/repository/postgres-pool/pgx"
 	core_http_middleware "simple-payment/internal/core/transport/http/middleware"
 	core_http_server "simple-payment/internal/core/transport/http/server"
+	users_postgres_repository "simple-payment/internal/features/users/repository/postgresql"
+	users_service "simple-payment/internal/features/users/service"
+	users_transport_http "simple-payment/internal/features/users/transport/http"
 	"syscall"
 	"time"
 
@@ -32,17 +36,26 @@ func main() {
 		fmt.Println("create new logger: ", err)
 	}
 
+	logger.Info("<<< INITIALIZE LOGGER >>>")
+
 	// TODO: Создать пулл соединений для PostgreSQL через библиотеку pgx
-	// postgresConfig := core_pgx_pool.NewConfigMust()
-	// postgresPool, err := core_pgx_pool.NewPool(ctx, postgresConfig)
+	postgresConfig := core_pgx_pool.NewConfigMust()
+	postgresPool, err := core_pgx_pool.NewPool(ctx, postgresConfig)
 
 	if err != nil {
-		logger.Fatal("Failed to init postgres pool connection: %w", zap.Error(err))
+		logger.Fatal("Failed to init postgres pool connection: ", zap.Error(err))
 	}
+
+	logger.Info("<<< INITIALIZE POSTGRES >>>")
 
 	// TODO: Ручное внедрение зависимостей DI
 	// Repository -> Service -> Transport
 	// Каждый из слоев будет знать только об интерфейсе нижележащего
+
+	// Users
+	usersPostrgesRepository := users_postgres_repository.NewUsersRepository(postgresPool)
+	usersService := users_service.NewUsersService(usersPostrgesRepository)
+	usersTransportHTTP := users_transport_http.NewUserHTTPHandler(usersService)
 
 	// TODO: Сбор http сервера с Middleware
 	// ( CORS -> Request_id -> Logger -> Trace -> Panic )
@@ -56,7 +69,11 @@ func main() {
 		core_http_middleware.Panic(),
 	)
 
-	// TODO: Регистрация роутеров
+	// Регистрация API v1 Роутера
+	APIV1Router := core_http_server.NewAPIVersionRouter(core_http_server.APIVersionV1)
+	APIV1Router.AddRoutes(usersTransportHTTP.Routes()...)
+
+	httpServer.RegisterAPIRouter(APIV1Router)
 
 	// TODO: запуск http серверера
 	if err := httpServer.Run(ctx); err != nil {

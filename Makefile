@@ -3,6 +3,11 @@ export PROJECT_ROOT=${shell pwd}
 
 .DEFAULT_GOAL := help
 
+run-app:
+	@sudo chown -R 999:999 ${PROJECT_ROOT}/out/pgdata && \
+	sudo chmod -R o+rX ${PROJECT_ROOT}/out/pgdata && \
+	go mod tidy -e && \
+	go run ${PROJECT_ROOT}/cmd/payment/main.go
 
 env-up: ## Запустить окружение проекта
 	@docker compose up -d postgres

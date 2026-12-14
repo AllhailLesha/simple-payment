@@ -11,8 +11,12 @@ import (
 
 var requestValidator = validator.New()
 
+type validation interface {
+	Validate() error
+}
+
 func DecodeAndValidateRequest(r *http.Request, dest any) error {
-	if err := json.NewDecoder(r.Body).Decode(&dest); err != nil {
+	if err := json.NewDecoder(r.Body).Decode(dest); err != nil {
 		return fmt.Errorf(
 			"decode json: %v: %w",
 			err,
@@ -20,7 +24,16 @@ func DecodeAndValidateRequest(r *http.Request, dest any) error {
 		)
 	}
 
-	if err := requestValidator.Struct(dest); err != nil {
+	v, ok := dest.(validation)
+	var err error
+
+	if ok {
+		err = v.Validate()
+	} else {
+		err = requestValidator.Struct(dest)
+	}
+
+	if err != nil {
 		return fmt.Errorf(
 			"validate request body: %v; %w",
 			err,
