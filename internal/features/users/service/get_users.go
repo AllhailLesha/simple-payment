@@ -4,7 +4,6 @@ import (
 	"context"
 	"fmt"
 	core_domain "simple-payment/internal/core/domain"
-	core_errors "simple-payment/internal/core/errros"
 )
 
 func (s *UsersService) GetUsers(
@@ -12,21 +11,15 @@ func (s *UsersService) GetUsers(
 	limit *int,
 	offset *int,
 ) ([]core_domain.User, error) {
-	if limit != nil && *limit < 0 {
-		return nil, fmt.Errorf(
-			"query param `limit` must be more then zero: %w",
-			core_errors.ErrInvalidArgument,
+	pagination := core_domain.NewPagination(limit, offset)
+	if err := pagination.Validate(); err != nil {
+		return []core_domain.User{}, fmt.Errorf(
+			"validate pagination param: %w",
+			err,
 		)
 	}
 
-	if offset != nil && *offset < 0 {
-		return nil, fmt.Errorf(
-			"query param `offset` must be more then zero: %w",
-			core_errors.ErrInvalidArgument,
-		)
-	}
-
-	userDomains, err := s.userRepository.GetUsers(ctx, limit, offset)
+	userDomains, err := s.userRepository.GetUsers(ctx, pagination)
 
 	if err != nil {
 		return nil, fmt.Errorf(

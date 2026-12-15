@@ -12,6 +12,9 @@ import (
 	users_postgres_repository "simple-payment/internal/features/users/repository/postgresql"
 	users_service "simple-payment/internal/features/users/service"
 	users_transport_http "simple-payment/internal/features/users/transport/http"
+	wallets_postgres_repository "simple-payment/internal/features/wallets/repository/postgres"
+	wallets_service "simple-payment/internal/features/wallets/service"
+	wallets_transport_http "simple-payment/internal/features/wallets/transport/http"
 	"syscall"
 	"time"
 
@@ -57,6 +60,11 @@ func main() {
 	usersService := users_service.NewUsersService(usersPostrgesRepository)
 	usersTransportHTTP := users_transport_http.NewUserHTTPHandler(usersService)
 
+	// Wallets
+	walletsPostgresRepository := wallets_postgres_repository.NewWalletRepository(postgresPool)
+	walletsService := wallets_service.NewWalletService(walletsPostgresRepository)
+	walletsTransportHTTP := wallets_transport_http.NewWalletsHTTPHandler(walletsService)
+
 	// TODO: Сбор http сервера с Middleware
 	// ( CORS -> Request_id -> Logger -> Trace -> Panic )
 	httpServerConfig := core_http_server.NewConfigMust()
@@ -72,6 +80,7 @@ func main() {
 	// Регистрация API v1 Роутера
 	APIV1Router := core_http_server.NewAPIVersionRouter(core_http_server.APIVersionV1)
 	APIV1Router.AddRoutes(usersTransportHTTP.Routes()...)
+	APIV1Router.AddRoutes(walletsTransportHTTP.Routes()...)
 
 	httpServer.RegisterAPIRouter(APIV1Router)
 

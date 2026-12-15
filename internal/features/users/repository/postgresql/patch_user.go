@@ -28,17 +28,11 @@ func (r *UsersRepository) PatchUser(
 
 	var userModel UserModel
 
-	err := row.Scan(
-		&userModel.Id,
-		&userModel.Version,
-		&userModel.Name,
-		&userModel.CreatedAt,
-	)
-
-	if err != nil {
+	if err := userModel.Scan(row); err != nil {
 		if errors.Is(err, core_postgres_pool.ErrNoRows) {
 			return core_domain.User{}, fmt.Errorf(
-				"No user with id=$v. Concurrently access: %w",
+				"No user with id=%v. Concurrently access: %w",
+				user.Id,
 				err,
 			)
 		}

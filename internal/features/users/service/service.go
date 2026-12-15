@@ -24,8 +24,7 @@ type UsersRepository interface {
 
 	GetUsers(
 		ctx context.Context,
-		limit *int,
-		offset *int,
+		pagination core_domain.Pagination,
 	) ([]core_domain.User, error)
 
 	GetUser(

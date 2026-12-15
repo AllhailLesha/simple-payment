@@ -8,8 +8,7 @@ import (
 
 func (r *UsersRepository) GetUsers(
 	ctx context.Context,
-	limit *int,
-	offset *int,
+	pagination core_domain.Pagination,
 ) ([]core_domain.User, error) {
 	ctx, cancel := context.WithTimeout(ctx, r.pool.OpTimeout())
 	defer cancel()
@@ -22,7 +21,7 @@ func (r *UsersRepository) GetUsers(
 	OFFSET $2
 	`
 
-	rows, err := r.pool.Query(ctx, query, limit, offset)
+	rows, err := r.pool.Query(ctx, query, pagination.Limit, pagination.Offset)
 
 	if err != nil {
 		return nil, fmt.Errorf(
