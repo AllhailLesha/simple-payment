@@ -209,3 +209,8 @@ func (p *WalletPatch) Validate() error {
 
 	return nil
 }
+
+type WalletForTransaction struct {
+	Version int64
+	Balance int64
+}

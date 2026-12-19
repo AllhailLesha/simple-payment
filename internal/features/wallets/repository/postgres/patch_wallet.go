@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	core_domain "simple-payment/internal/core/domain"
+	core_errors "simple-payment/internal/core/errros"
 	core_postgres_pool "simple-payment/internal/core/repository/postgres-pool"
 )
 
@@ -52,9 +53,10 @@ func (r *WalletRepository) PatchWallet(
 	if err := walletModel.Scan(row); err != nil {
 		if errors.Is(err, core_postgres_pool.ErrNoRows) {
 			return core_domain.Wallet{}, fmt.Errorf(
-				"No wallet with id=%v. Concurrently access: %w",
+				"No wallet with id=%v. Concurrently access: %v: %w",
 				wallet.Id,
 				err,
+				core_errors.ErrConflict,
 			)
 		}
 

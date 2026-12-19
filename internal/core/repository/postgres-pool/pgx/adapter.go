@@ -1,6 +1,7 @@
 package core_pgx_pool
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	core_postgres_pool "simple-payment/internal/core/repository/postgres-pool"
@@ -66,4 +67,60 @@ func mapErrors(err error) error {
 		err,
 		core_postgres_pool.ErrUnknown,
 	)
+}
+
+type pgxTx struct {
+	pgx.Tx
+}
+
+func (tx pgxTx) Rollback(ctx context.Context) error {
+	if err := tx.Tx.Rollback(ctx); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (tx pgxTx) Commit(ctx context.Context) error {
+	if err := tx.Tx.Commit(ctx); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (tx pgxTx) QueryRow(
+	ctx context.Context,
+	sql string,
+	args ...any,
+) core_postgres_pool.Row {
+	return pgxRow{tx.Tx.QueryRow(ctx, sql, args...)}
+}
+
+func (tx pgxTx) Exec(
+	ctx context.Context,
+	sql string,
+	arguments ...any,
+) (core_postgres_pool.CommandTag, error) {
+	cmdTag, err := tx.Tx.Exec(ctx, sql, arguments...)
+
+	if err != nil {
+		return pgxCommandTag{}, err
+	}
+
+	return pgxCommandTag{cmdTag}, nil
+}
+
+func (tx pgxTx) Query(
+	ctx context.Context,
+	sql string,
+	args ...any,
+) (core_postgres_pool.Rows, error) {
+	rows, err := tx.Tx.Query(ctx, sql, args...)
+
+	if err != nil {
+		return pgxRows{}, err
+	}
+
+	return pgxRows{rows}, nil
 }

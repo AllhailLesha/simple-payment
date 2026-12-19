@@ -15,6 +15,8 @@ type Pool interface {
 	Exec(ctx context.Context, sql string, arguments ...any) (CommandTag, error)
 	Close()
 
+	Begin(ctx context.Context) (Tx, error)
+
 	OpTimeout() time.Duration
 }
 
@@ -34,4 +36,12 @@ type Row interface {
 // CommandTag — результат DML-запроса (INSERT, UPDATE, DELETE).
 type CommandTag interface {
 	RowsAffected() int64
+}
+
+type Tx interface {
+	Rollback(ctx context.Context) error
+	Commit(ctx context.Context) error
+	QueryRow(ctx context.Context, sql string, args ...any) Row
+	Exec(ctx context.Context, sql string, arguments ...any) (CommandTag, error)
+	Query(ctx context.Context, sql string, args ...any) (Rows, error)
 }

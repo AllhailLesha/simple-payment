@@ -29,7 +29,7 @@ CREATE TABLE payment.wallets (
 CREATE TABLE payment.transactions (
     id              UUID                        PRIMARY KEY,
     title           VARCHAR(255)    NOT NULL    CHECK(char_length(title) BETWEEN 1 and 255),
-    idempotency_key VARCHAR(64)     NOT NULL    UNIQUE,
+    idempotency_key UUID            NOT NULL    UNIQUE,
     created_at      TIMESTAMPTZ     NOT NULL    DEFAULT CURRENT_TIMESTAMP
 );
 

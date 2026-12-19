@@ -9,6 +9,9 @@ import (
 	core_pgx_pool "simple-payment/internal/core/repository/postgres-pool/pgx"
 	core_http_middleware "simple-payment/internal/core/transport/http/middleware"
 	core_http_server "simple-payment/internal/core/transport/http/server"
+	transactions_postgres_repository "simple-payment/internal/features/transactions/repository"
+	transaction_service "simple-payment/internal/features/transactions/service"
+	transactions_tranport_http "simple-payment/internal/features/transactions/transport/http"
 	users_postgres_repository "simple-payment/internal/features/users/repository/postgresql"
 	users_service "simple-payment/internal/features/users/service"
 	users_transport_http "simple-payment/internal/features/users/transport/http"
@@ -65,6 +68,11 @@ func main() {
 	walletsService := wallets_service.NewWalletService(walletsPostgresRepository)
 	walletsTransportHTTP := wallets_transport_http.NewWalletsHTTPHandler(walletsService)
 
+	// Transactions
+	transactionsPostgresRepository := transactions_postgres_repository.NewTransactionsRepository(postgresPool)
+	transactionsService := transaction_service.NewTransactionService(transactionsPostgresRepository)
+	transactionsTransportHTTP := transactions_tranport_http.NewTransactionHTTPHandler(transactionsService)
+
 	// TODO: Сбор http сервера с Middleware
 	// ( CORS -> Request_id -> Logger -> Trace -> Panic )
 	httpServerConfig := core_http_server.NewConfigMust()
@@ -81,6 +89,7 @@ func main() {
 	APIV1Router := core_http_server.NewAPIVersionRouter(core_http_server.APIVersionV1)
 	APIV1Router.AddRoutes(usersTransportHTTP.Routes()...)
 	APIV1Router.AddRoutes(walletsTransportHTTP.Routes()...)
+	APIV1Router.AddRoutes(transactionsTransportHTTP.Routes()...)
 
 	httpServer.RegisterAPIRouter(APIV1Router)
 

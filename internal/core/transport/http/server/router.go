@@ -41,7 +41,9 @@ func (r *APIVersionRouter) Handlers() map[string]http.Handler {
 			route.Path,
 		)
 
-		handlers[pattern] = route.Handler
+		handler := route.WithMiddleware()
+
+		handlers[pattern] = handler
 	}
 
 	return handlers
