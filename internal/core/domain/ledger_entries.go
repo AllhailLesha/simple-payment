@@ -5,7 +5,7 @@ import (
 	"uuid"
 )
 
-type LedgerEntries struct {
+type LedgerEntry struct {
 	Id            uuid.UUID
 	TransactionId uuid.UUID
 	WalletId      uuid.UUID
@@ -13,17 +13,17 @@ type LedgerEntries struct {
 	CreatedAt     time.Time
 }
 
-func NewLedgerEntries(
+func NewLedgerEntry(
 	transactionId uuid.UUID,
 	walletId uuid.UUID,
 	amount int64,
-) *LedgerEntries {
+) *LedgerEntry {
 	var (
 		id        = uuid.New()
 		createdAt = time.Now()
 	)
 
-	return &LedgerEntries{
+	return &LedgerEntry{
 		Id:            id,
 		TransactionId: transactionId,
 		WalletId:      walletId,

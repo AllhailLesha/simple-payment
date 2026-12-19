@@ -13,7 +13,7 @@ func (s *TransactionService) CreateTransaction(
 	ctx context.Context,
 	title *string,
 	idempotencyKey uuid.UUID,
-	entries []core_http_types.LedgerEntries,
+	entries []core_http_types.LedgerEntry,
 ) (core_domain.Transaction, error) {
 	transaction := core_domain.NewTransaction(title, idempotencyKey)
 
@@ -36,14 +36,14 @@ func (s *TransactionService) CreateTransaction(
 	}
 
 	var (
-		senderLedgerEntries   *core_domain.LedgerEntries
-		receiverLedgerEntries *core_domain.LedgerEntries
+		senderLedgerEntry   *core_domain.LedgerEntry
+		receiverLedgerEntry *core_domain.LedgerEntry
 	)
 
 	for _, e := range entries {
 		if e.Amount < 0 {
-			if senderLedgerEntries == nil {
-				senderLedgerEntries = core_domain.NewLedgerEntries(transaction.Id, e.WalletId, e.Amount)
+			if senderLedgerEntry == nil {
+				senderLedgerEntry = core_domain.NewLedgerEntry(transaction.Id, e.WalletId, e.Amount)
 			} else {
 				return core_domain.Transaction{}, fmt.Errorf(
 					"two field `amount` can't be negative: %w",
@@ -51,8 +51,8 @@ func (s *TransactionService) CreateTransaction(
 				)
 			}
 		} else if e.Amount > 0 {
-			if receiverLedgerEntries == nil {
-				receiverLedgerEntries = core_domain.NewLedgerEntries(transaction.Id, e.WalletId, e.Amount)
+			if receiverLedgerEntry == nil {
+				receiverLedgerEntry = core_domain.NewLedgerEntry(transaction.Id, e.WalletId, e.Amount)
 			} else {
 				return core_domain.Transaction{}, fmt.Errorf(
 					"two field `amount` can't be positive: %w",
@@ -82,7 +82,7 @@ func (s *TransactionService) CreateTransaction(
 	walletSender, err := s.transactionRepository.GetWalletForTransaction(
 		ctx,
 		tx,
-		senderLedgerEntries.WalletId,
+		senderLedgerEntry.WalletId,
 	)
 
 	if err != nil {
@@ -92,23 +92,23 @@ func (s *TransactionService) CreateTransaction(
 		)
 	}
 
-	if walletSender.Balance < senderLedgerEntries.Amount {
+	if walletSender.Balance < senderLedgerEntry.Amount {
 		return core_domain.Transaction{}, fmt.Errorf(
 			"Sender balance=%d, transfer amount=%d: %w ",
 			walletSender.Balance,
-			senderLedgerEntries.Amount,
+			senderLedgerEntry.Amount,
 			core_errors.ErrConflict,
 		)
 	}
 
-	if senderLedgerEntries.Amount+receiverLedgerEntries.Amount != 0 {
+	if senderLedgerEntry.Amount+receiverLedgerEntry.Amount != 0 {
 		return core_domain.Transaction{}, fmt.Errorf(
 			"transfer amount must equals = 0: %w",
 			core_errors.ErrInvalidArgument,
 		)
 	}
 
-	walletReceiver, err := s.transactionRepository.GetWalletForTransaction(ctx, tx, receiverLedgerEntries.WalletId)
+	walletReceiver, err := s.transactionRepository.GetWalletForTransaction(ctx, tx, receiverLedgerEntry.WalletId)
 
 	if err != nil {
 		return core_domain.Transaction{}, fmt.Errorf(
@@ -121,8 +121,8 @@ func (s *TransactionService) CreateTransaction(
 		ctx,
 		tx,
 		transaction,
-		senderLedgerEntries,
-		receiverLedgerEntries,
+		senderLedgerEntry,
+		receiverLedgerEntry,
 		walletSender.Version,
 		walletReceiver.Version,
 	)

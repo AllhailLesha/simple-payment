@@ -29,7 +29,7 @@ type TransactionsService interface {
 		ctx context.Context,
 		title *string,
 		idempotencyKey uuid.UUID,
-		entries []core_http_types.LedgerEntries,
+		entries []core_http_types.LedgerEntry,
 	) (core_domain.Transaction, error)
 
 	GetPostgresPool() core_postgres_pool.Pool

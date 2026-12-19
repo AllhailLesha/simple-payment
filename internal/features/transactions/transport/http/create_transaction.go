@@ -13,8 +13,8 @@ import (
 var idempotencyHeaderKey string = "Idempotency-Key"
 
 type CreateTransactionRequest struct {
-	Title   *string                         `json:"title" validate:"omitempty,min=1,max=255"`
-	Entries []core_http_types.LedgerEntries `json:"entries" validate:"required,len=2,dive"`
+	Title   *string                       `json:"title" validate:"omitempty,min=1,max=255"`
+	Entries []core_http_types.LedgerEntry `json:"entries" validate:"required,len=2,dive"`
 }
 
 type CreateTransactionResponse DTOTransactionResponse

@@ -4,7 +4,7 @@ import (
 	"uuid"
 )
 
-type LedgerEntries struct {
+type LedgerEntry struct {
 	WalletId uuid.UUID `json:"wallet_id" validate:"required"`
 	Amount   int64     `json:"amount" validate:"required,ne=0"`
 }

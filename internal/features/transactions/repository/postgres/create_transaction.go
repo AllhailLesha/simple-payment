@@ -13,15 +13,15 @@ func (r *TransactonsRepository) CreateTransaction(
 	ctx context.Context,
 	tx core_postgres_pool.Tx,
 	transaction core_domain.Transaction,
-	ledgerEntriesFrom *core_domain.LedgerEntries,
-	ledgerEntriesTo *core_domain.LedgerEntries,
+	ledgerEntryFrom *core_domain.LedgerEntry,
+	ledgerEntryTo *core_domain.LedgerEntry,
 	walletSenderVersion int64,
 	walletReceiverVersion int64,
 ) (core_domain.Transaction, error) {
 	ctx, cancel := context.WithTimeout(ctx, r.pool.OpTimeout())
 	defer cancel()
 
-	transactionAmount := ledgerEntriesTo.Amount
+	transactionAmount := ledgerEntryTo.Amount
 
 	query := `
 	INSERT INTO payment.transactions
@@ -58,16 +58,16 @@ func (r *TransactonsRepository) CreateTransaction(
 	if _, err := tx.Exec(
 		ctx,
 		insertEntries,
-		ledgerEntriesFrom.Id,
-		ledgerEntriesFrom.TransactionId,
-		ledgerEntriesFrom.WalletId,
-		ledgerEntriesFrom.Amount,
-		ledgerEntriesFrom.CreatedAt,
-		ledgerEntriesTo.Id,
-		ledgerEntriesTo.TransactionId,
-		ledgerEntriesTo.WalletId,
-		ledgerEntriesTo.Amount,
-		ledgerEntriesTo.CreatedAt,
+		ledgerEntryFrom.Id,
+		ledgerEntryFrom.TransactionId,
+		ledgerEntryFrom.WalletId,
+		ledgerEntryFrom.Amount,
+		ledgerEntryFrom.CreatedAt,
+		ledgerEntryTo.Id,
+		ledgerEntryTo.TransactionId,
+		ledgerEntryTo.WalletId,
+		ledgerEntryTo.Amount,
+		ledgerEntryTo.CreatedAt,
 	); err != nil {
 		return core_domain.Transaction{}, fmt.Errorf(
 			"failed write ledger entries: %w",
@@ -83,7 +83,7 @@ func (r *TransactonsRepository) CreateTransaction(
 	WHERE id=$2 AND version=$3
 	`
 
-	senderTag, err := tx.Exec(ctx, updateSenderWallet, transactionAmount, ledgerEntriesFrom.WalletId, walletSenderVersion)
+	senderTag, err := tx.Exec(ctx, updateSenderWallet, transactionAmount, ledgerEntryFrom.WalletId, walletSenderVersion)
 
 	if err != nil {
 		return core_domain.Transaction{}, fmt.Errorf(
@@ -96,7 +96,7 @@ func (r *TransactonsRepository) CreateTransaction(
 	if senderTag.RowsAffected() == 0 {
 		return core_domain.Transaction{}, fmt.Errorf(
 			"wallet with id=%v not found or version conflict: %w",
-			ledgerEntriesFrom.WalletId,
+			ledgerEntryFrom.WalletId,
 			core_errors.ErrConflict,
 		)
 	}
@@ -108,7 +108,7 @@ func (r *TransactonsRepository) CreateTransaction(
 		version=version+1
 	WHERE id=$2 AND version=$3
 	`
-	receiverTag, err := tx.Exec(ctx, updateReceiverWallet, transactionAmount, ledgerEntriesTo.WalletId, walletReceiverVersion)
+	receiverTag, err := tx.Exec(ctx, updateReceiverWallet, transactionAmount, ledgerEntryTo.WalletId, walletReceiverVersion)
 	if err != nil {
 		return core_domain.Transaction{}, fmt.Errorf(
 			"unsuccessful top-up: %v: %w",
@@ -120,7 +120,7 @@ func (r *TransactonsRepository) CreateTransaction(
 	if receiverTag.RowsAffected() == 0 {
 		return core_domain.Transaction{}, fmt.Errorf(
 			"wallet with id=%v not found or version conflict: %w",
-			ledgerEntriesTo.WalletId,
+			ledgerEntryTo.WalletId,
 			core_errors.ErrConflict,
 		)
 	}

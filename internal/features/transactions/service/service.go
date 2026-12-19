@@ -26,8 +26,8 @@ type TransactionRepository interface {
 		ctx context.Context,
 		tx core_postgres_pool.Tx,
 		transaction core_domain.Transaction,
-		ledgerEntriesFrom *core_domain.LedgerEntries,
-		ledgerEntriesTo *core_domain.LedgerEntries,
+		ledgerEntryFrom *core_domain.LedgerEntry,
+		ledgerEntryTo *core_domain.LedgerEntry,
 		walletSenderVersion int64,
 		walletReceiverVersion int64,
 	) (core_domain.Transaction, error)

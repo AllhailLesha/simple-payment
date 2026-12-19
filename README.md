@@ -62,7 +62,7 @@ Repository → Service → HTTP Handler
 ├── internal/
 │   ├── core/                    # Общие компоненты, не зависящие от фич
 │   │   ├── config/              # Общая конфигурация приложения
-│   │   ├── domain/              # Доменные сущности: User, Wallet, Transactions, LedgerEntries, Nullable
+│   │   ├── domain/              # Доменные сущности: User, Wallet, Transactions, LedgerEntry, Nullable
 │   │   ├── errors/              # Sentinel-ошибки: ErrNotFound, ErrConflict, ErrInvalidArgument
 │   │   ├── logger/              # Структурированный логгер (zap) + паттерн «logger in context»
 │   │   └── repository/
@@ -175,12 +175,12 @@ make todoapp-deploy
 | `POST`   | `/transactions`           | Создать перевод                                          |
 | `GET`    | `/transactions/{id}`      | Получить перевод по ID                                   |
 
-### Записьио переводе `/api/v1/ledger-entries`
+### Записьио переводе `/api/v1/ledger`
 
 | Метод    | Путь                        | Описание                                                       |
 |----------|-----------------------------|----------------------------------------------------------------|
-| `GET`    | `/ledger-entries`           | Список переводов по `wallet_id` ( + пагинация)                 |
-| `GET`    | `/ledger-entries/{id}`      | Получить перевод по ID                                         |
+| `GET`    | `/ledger`                   | Список переводов по `wallet_id` ( + пагинация)                 |
+| `GET`    | `/ledger/{id}`              | Получить перевод по ID                                         |
 
 
 Полная интерактивная документация доступна в **Swagger UI** по адресу `/swagger/`.
