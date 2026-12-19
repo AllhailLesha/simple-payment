@@ -40,8 +40,13 @@ type TransactionRepository interface {
 		walleId uuid.UUID,
 	) (core_domain.WalletForTransaction, error)
 
-	GetTransactions(
+	GetTransaction(
 		ctx context.Context,
 		id uuid.UUID,
 	) (core_domain.Transaction, error)
+
+	GetTransactions(
+		ctx context.Context,
+		pagination core_domain.Pagination,
+	) ([]core_domain.Transaction, error)
 }

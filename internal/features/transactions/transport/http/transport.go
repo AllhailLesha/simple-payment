@@ -34,10 +34,16 @@ type TransactionsService interface {
 
 	GetPostgresPool() core_postgres_pool.Pool
 
-	GetTransactions(
+	GetTransaction(
 		ctx context.Context,
 		id uuid.UUID,
 	) (core_domain.Transaction, error)
+
+	GetTransactions(
+		ctx context.Context,
+		limit *int,
+		offset *int,
+	) ([]core_domain.Transaction, error)
 }
 
 func (h *TransactionsHTTPHandler) Routes() []core_http_server.Route {
@@ -56,6 +62,11 @@ func (h *TransactionsHTTPHandler) Routes() []core_http_server.Route {
 			Method:  http.MethodGet,
 			Path:    "/transactions/{id}",
 			Handler: h.GetTransaction,
+		},
+		{
+			Method:  http.MethodGet,
+			Path:    "/transactions",
+			Handler: h.GetTransactions,
 		},
 	}
 }

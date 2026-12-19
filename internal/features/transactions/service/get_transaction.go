@@ -7,11 +7,11 @@ import (
 	"uuid"
 )
 
-func (s *TransactionService) GetTransactions(
+func (s *TransactionService) GetTransaction(
 	ctx context.Context,
 	id uuid.UUID,
 ) (core_domain.Transaction, error) {
-	transactionDomain, err := s.transactionRepository.GetTransactions(ctx, id)
+	transactionDomain, err := s.transactionRepository.GetTransaction(ctx, id)
 
 	if err != nil {
 		return core_domain.Transaction{}, fmt.Errorf(

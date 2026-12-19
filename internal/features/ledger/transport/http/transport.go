@@ -22,6 +22,7 @@ type LedgerService interface {
 	GetLedgerEntries(
 		ctx context.Context,
 		walletId *uuid.UUID,
+		transactionId *uuid.UUID,
 		limit *int,
 		offset *int,
 	) ([]core_domain.LedgerEntry, error)

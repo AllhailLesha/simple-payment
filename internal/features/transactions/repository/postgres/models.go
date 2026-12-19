@@ -32,6 +32,17 @@ func modelToDomain(m TransactionModel) core_domain.Transaction {
 	}
 }
 
+func modelsToDomain(models []TransactionModel) []core_domain.Transaction {
+	var transactionDomains []core_domain.Transaction
+
+	for _, m := range models {
+		domain := modelToDomain(m)
+		transactionDomains = append(transactionDomains, domain)
+	}
+
+	return transactionDomains
+}
+
 type WalletModel struct {
 	Version int64
 	Balance int64

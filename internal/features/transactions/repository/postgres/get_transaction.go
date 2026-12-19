@@ -10,7 +10,7 @@ import (
 	"uuid"
 )
 
-func (r *TransactonsRepository) GetTransactions(
+func (r *TransactonsRepository) GetTransaction(
 	ctx context.Context,
 	id uuid.UUID,
 ) (core_domain.Transaction, error) {

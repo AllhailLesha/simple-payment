@@ -4,12 +4,14 @@ import (
 	"context"
 	"fmt"
 	core_domain "simple-payment/internal/core/domain"
+	"strings"
 	"uuid"
 )
 
 func (r *LedgerRepository) GetLedgerEntries(
 	ctx context.Context,
 	walletId *uuid.UUID,
+	transactionId *uuid.UUID,
 	pagination core_domain.Pagination,
 ) ([]core_domain.LedgerEntry, error) {
 	ctx, cancel := context.WithTimeout(ctx, r.pool.OpTimeout())
@@ -18,10 +20,26 @@ func (r *LedgerRepository) GetLedgerEntries(
 	query := `
 	SELECT *
 	FROM payment.ledger_entries
-	WHERE wallet_id=$1
-	ORDER BY created_at
-	LIMIT $2 OFFSET $3
 	`
+
+	args := []any{}
+	conditions := []string{}
+
+	if transactionId != nil {
+		conditions = append(conditions, fmt.Sprintf("transaction_id=$%d", len(args)+1))
+		args = append(args, transactionId)
+	}
+
+	if walletId != nil {
+		conditions = append(conditions, fmt.Sprintf("wallet_id=$%d", len(args)+1))
+		args = append(args, walletId)
+	}
+
+	if len(args) > 0 {
+		query += "\nWHERE " + strings.Join(conditions, " AND ")
+	}
+
+	query += `\nORDER BY created_at DESC \nLIMIT $2 OFFSET $3`
 
 	rows, err := r.pool.Query(ctx, query, walletId, pagination.Limit, pagination.Offset)
 

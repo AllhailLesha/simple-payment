@@ -11,6 +11,7 @@ import (
 func (s *LedgerService) GetLedgerEntries(
 	ctx context.Context,
 	walletId *uuid.UUID,
+	transactionId *uuid.UUID,
 	limit *int,
 	offset *int,
 ) ([]core_domain.LedgerEntry, error) {
@@ -31,7 +32,7 @@ func (s *LedgerService) GetLedgerEntries(
 	}
 
 	ledgerEntries, err := s.ledgerRepository.GetLedgerEntries(
-		ctx, walletId, pagination,
+		ctx, walletId, transactionId, pagination,
 	)
 
 	if err != nil {

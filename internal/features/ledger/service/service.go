@@ -20,6 +20,7 @@ type LedgerRepository interface {
 	GetLedgerEntries(
 		ctx context.Context,
 		walletId *uuid.UUID,
+		transactionId *uuid.UUID,
 		pagination core_domain.Pagination,
 	) ([]core_domain.LedgerEntry, error)
 

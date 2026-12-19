@@ -24,7 +24,7 @@ func (h *TransactionsHTTPHandler) GetTransaction(
 		return
 	}
 
-	transactionDomain, err := h.transactionsService.GetTransactions(
+	transactionDomain, err := h.transactionsService.GetTransaction(
 		ctx,
 		id,
 	)

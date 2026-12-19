@@ -24,6 +24,13 @@ func (h *LedgerHTTPHandler) GetLedgerEntries(
 		return
 	}
 
+	transactionsId, err := core_http_request.GetUUIDQueryParam(r, "transaction_id")
+
+	if err != nil {
+		responseHandler.ErrorResponse(err, "failed get transaction_id from query param")
+		return
+	}
+
 	limit, err := core_http_request.GetIntQueryParam(r, "limit")
 
 	if err != nil {
@@ -38,7 +45,7 @@ func (h *LedgerHTTPHandler) GetLedgerEntries(
 		return
 	}
 
-	ledgerDomains, err := h.ledgerService.GetLedgerEntries(ctx, walletId, limit, offset)
+	ledgerDomains, err := h.ledgerService.GetLedgerEntries(ctx, walletId, transactionsId, limit, offset)
 
 	if err != nil {
 		responseHandler.ErrorResponse(err, "get ledger entries")
