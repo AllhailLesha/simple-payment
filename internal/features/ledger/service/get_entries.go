@@ -4,7 +4,6 @@ import (
 	"context"
 	"fmt"
 	core_domain "simple-payment/internal/core/domain"
-	core_errors "simple-payment/internal/core/errros"
 	"uuid"
 )
 
@@ -21,13 +20,6 @@ func (s *LedgerService) GetLedgerEntries(
 		return nil, fmt.Errorf(
 			"validate pagination: %w",
 			err,
-		)
-	}
-
-	if walletId == nil {
-		return nil, fmt.Errorf(
-			"for getting ledger entries by wallet_id, wallet_id can't be NULL: %w",
-			core_errors.ErrInvalidArgument,
 		)
 	}
 

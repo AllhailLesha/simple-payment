@@ -22,7 +22,10 @@ func (r *LedgerRepository) GetLedgerEntries(
 	FROM payment.ledger_entries
 	`
 
-	args := []any{}
+	args := []any{
+		pagination.Limit,
+		pagination.Offset,
+	}
 	conditions := []string{}
 
 	if transactionId != nil {
@@ -39,14 +42,13 @@ func (r *LedgerRepository) GetLedgerEntries(
 		query += "\nWHERE " + strings.Join(conditions, " AND ")
 	}
 
-	query += `\nORDER BY created_at DESC \nLIMIT $2 OFFSET $3`
+	query += "\nORDER BY created_at DESC \nLIMIT $1 OFFSET $2"
 
-	rows, err := r.pool.Query(ctx, query, walletId, pagination.Limit, pagination.Offset)
+	rows, err := r.pool.Query(ctx, query, args...)
 
 	if err != nil {
 		return nil, fmt.Errorf(
-			"failed get ledger entries by wallet_id=%v: %w",
-			walletId,
+			"failed get ledger entries: %w",
 			err,
 		)
 	}
