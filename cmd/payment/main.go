@@ -27,18 +27,23 @@ import (
 	"go.uber.org/zap"
 )
 
+// @title Simple-payment on Golang
+// @version 1.0
+// @desctionption Payment Application REST API
+// @host localhost:5050
+// @basePath /api/v1
 func main() {
-	// TODO: Вытащить данные из конфига
+	// Вытащить данные из конфига
 	config := core_config.NewMustConfig()
 	time.Local = config.TimeZone
 
-	// TODO: Создать контекст, который при получении сигналов SIGINT || SIGTERM
+	// Создать контекст, который при получении сигналов SIGINT || SIGTERM
 	// позволить обработать все согласно greceful shutdown
 
 	ctx, cancelCtx := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer cancelCtx()
 
-	// TODO: Инициализация логгера. Писать будем в stdout и в файл
+	// Инициализация логгера. Писать будем в stdout и в файл
 	loggerConfig := core_logger.NewConfigMust()
 	logger, err := core_logger.NewLogger(loggerConfig)
 	if err != nil {
@@ -47,7 +52,7 @@ func main() {
 
 	logger.Info("<<< INITIALIZE LOGGER >>>")
 
-	// TODO: Создать пулл соединений для PostgreSQL через библиотеку pgx
+	// Создать пулл соединений для PostgreSQL через библиотеку pgx
 	postgresConfig := core_pgx_pool.NewConfigMust()
 	postgresPool, err := core_pgx_pool.NewPool(ctx, postgresConfig)
 
@@ -57,7 +62,7 @@ func main() {
 
 	logger.Info("<<< INITIALIZE POSTGRES >>>")
 
-	// TODO: Ручное внедрение зависимостей DI
+	// Ручное внедрение зависимостей DI
 	// Repository -> Service -> Transport
 	// Каждый из слоев будет знать только об интерфейсе нижележащего
 
@@ -81,7 +86,7 @@ func main() {
 	ledgerService := ledger_service.NewLedgerService(LedgerPostgresRepository)
 	ledgerTransportHTTP := ledger_transport_http.NewLedgerHTTPHandler(ledgerService)
 
-	// TODO: Сбор http сервера с Middleware
+	// Сбор http сервера с Middleware
 	// ( CORS -> Request_id -> Logger -> Trace -> Panic )
 	httpServerConfig := core_http_server.NewConfigMust()
 	httpServer := core_http_server.NewHTTPServer(
@@ -102,7 +107,10 @@ func main() {
 
 	httpServer.RegisterAPIRouter(APIV1Router)
 
-	// TODO: запуск http серверера
+	// Swagger
+	httpServer.RegisterSwagger()
+
+	// Запуск http серверера
 	if err := httpServer.Run(ctx); err != nil {
 		logger.Error("Error while start HTTP server: ", zap.Error(err))
 	}

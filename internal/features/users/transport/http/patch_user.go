@@ -39,6 +39,19 @@ func (p *PatchUserRequest) Validate() error {
 
 type PatchUserResponse UserDTOResponse
 
+// PatchUser 		godoc
+// @Summary 		Изменение пользователя
+// @Description 	Частичное изменение пользователя платежной системы по UUID
+// @Tags 			users
+// @Accept 			json
+// @Produce 		json
+// @Param 			request body PatchUserRequest	true			"PatchUser Тело запроса"
+// @Param 			id path string true								"ID изменяемого пользователя"
+// @Success 		200 {object} PatchUserResponse					"Успешно измененный пользатель"
+// @Failure			400 {object} core_http_response.ErrorResponse	"Bad request"
+// @Failure 		404	{object} core_http_response.ErrorResponse	"Not Found"
+// @Failure 		500 {object} core_http_response.ErrorResponse	"Internal server error"
+// @Router			/users/{id} [patch]
 func (h *UsersHTTPHandler) PatchUser(rw http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	logger := core_logger.FromContext(ctx)

@@ -68,6 +68,14 @@ migrate-up: ## Запустить миграцию
 migrate-down: ## Откатить миграцию
 	@make migrate-action action=down
 
+swagger-gen:
+	@docker compose run --rm --entrypoint sh swagger -c \
+		"go mod download && swag init \
+		-g cmd/payment/main.go \
+		-o docs \
+		--parseInternal \
+		--parseDependency"
+
 help: ## Показать справку по make командам
 	@echo "=== Управление проектом ==="
 	@echo ""

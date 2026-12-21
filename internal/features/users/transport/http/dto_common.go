@@ -7,18 +7,18 @@ import (
 )
 
 type UserDTOResponse struct {
-	Id       uuid.UUID `json:"id"`
-	Version  int64     `json:"version"`
-	Name     string    `json:"name"`
-	CreateAt time.Time `json:"create_at"`
+	Id        uuid.UUID `json:"id" example:"9c7a2c4b-54c4-437e-ba79-a11e0cb164c0"`
+	Version   int64     `json:"version" example:"1"`
+	Name      string    `json:"name" example:"Bob"`
+	CreatedAt time.Time `json:"created_at" example:"2026-12-18T20:17:14.531749Z"`
 }
 
 func UserDTOResponseFromDomain(userDomain core_domain.User) UserDTOResponse {
 	return UserDTOResponse{
-		Id:       userDomain.Id,
-		Version:  userDomain.Version,
-		Name:     userDomain.Name,
-		CreateAt: userDomain.CreatedAt,
+		Id:        userDomain.Id,
+		Version:   userDomain.Version,
+		Name:      userDomain.Name,
+		CreatedAt: userDomain.CreatedAt,
 	}
 }
 

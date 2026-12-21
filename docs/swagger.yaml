@@ -1,0 +1,253 @@
+basePath: /api/v1
+definitions:
+  internal_features_users_transport_http.CreateUserRequest:
+    properties:
+      name:
+        example: Bob
+        type: string
+    required:
+    - name
+    type: object
+  internal_features_users_transport_http.CreateUserResponse:
+    properties:
+      created_at:
+        example: "2026-12-18T20:17:14.531749Z"
+        type: string
+      id:
+        example: 9c7a2c4b-54c4-437e-ba79-a11e0cb164c0
+        type: string
+      name:
+        example: Bob
+        type: string
+      version:
+        example: 1
+        type: integer
+    type: object
+  internal_features_users_transport_http.GetUserResponse:
+    properties:
+      created_at:
+        example: "2026-12-18T20:17:14.531749Z"
+        type: string
+      id:
+        example: 9c7a2c4b-54c4-437e-ba79-a11e0cb164c0
+        type: string
+      name:
+        example: Bob
+        type: string
+      version:
+        example: 1
+        type: integer
+    type: object
+  internal_features_users_transport_http.PatchUserRequest:
+    properties:
+      name:
+        $ref: '#/definitions/simple-payment_internal_core_transport_http_types.Nullable-string'
+    type: object
+  internal_features_users_transport_http.PatchUserResponse:
+    properties:
+      created_at:
+        example: "2026-12-18T20:17:14.531749Z"
+        type: string
+      id:
+        example: 9c7a2c4b-54c4-437e-ba79-a11e0cb164c0
+        type: string
+      name:
+        example: Bob
+        type: string
+      version:
+        example: 1
+        type: integer
+    type: object
+  internal_features_users_transport_http.UserDTOResponse:
+    properties:
+      created_at:
+        example: "2026-12-18T20:17:14.531749Z"
+        type: string
+      id:
+        example: 9c7a2c4b-54c4-437e-ba79-a11e0cb164c0
+        type: string
+      name:
+        example: Bob
+        type: string
+      version:
+        example: 1
+        type: integer
+    type: object
+  simple-payment_internal_core_transport_http_response.ErrorResponse:
+    properties:
+      error:
+        example: Full error text
+        type: string
+      message:
+        example: Full error message
+        type: string
+    type: object
+  simple-payment_internal_core_transport_http_types.Nullable-string:
+    properties:
+      set:
+        type: boolean
+      value:
+        type: string
+    type: object
+host: localhost:5050
+info:
+  contact: {}
+  title: Simple-payment on Golang
+  version: "1.0"
+paths:
+  /users:
+    delete:
+      description: Удаление пользователя из платежной системы
+      parameters:
+      - description: ID удаляемого пользователя (формат -- UUID)
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: Успешное удаление пользователя
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+      summary: Удалиние пользователя
+      tags:
+      - users
+    get:
+      parameters:
+      - description: Количество получаемых пользователей
+        in: query
+        name: limit
+        type: integer
+      - description: Смещение списка пользователей
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Список пользователей
+          schema:
+            items:
+              $ref: '#/definitions/internal_features_users_transport_http.UserDTOResponse'
+            type: array
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+      summary: Получение списка пользователей
+      tags:
+      - users
+    post:
+      consumes:
+      - application/json
+      description: Создание нового пользователя в платежной системе
+      parameters:
+      - description: CreateUser Тело запроса
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_features_users_transport_http.CreateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Успешно созданный пользователь
+          schema:
+            $ref: '#/definitions/internal_features_users_transport_http.CreateUserResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+      summary: Создание пользователя
+      tags:
+      - users
+  /users/{id}:
+    get:
+      description: Получение пользователя платежной системы по UUID
+      parameters:
+      - description: ID получаемого пользователя ( формат -- UUID )
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Пользователь успешно найден
+          schema:
+            $ref: '#/definitions/internal_features_users_transport_http.GetUserResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+      summary: Получение пользователя
+      tags:
+      - users
+    patch:
+      consumes:
+      - application/json
+      description: Частичное изменение пользователя платежной системы по UUID
+      parameters:
+      - description: PatchUser Тело запроса
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_features_users_transport_http.PatchUserRequest'
+      - description: ID изменяемого пользователя
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Успешно измененный пользатель
+          schema:
+            $ref: '#/definitions/internal_features_users_transport_http.PatchUserResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+      summary: Изменение пользователя
+      tags:
+      - users
+swagger: "2.0"
