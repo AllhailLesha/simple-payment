@@ -9,17 +9,17 @@ import (
 
 type GetUsersResponse []UserDTOResponse
 
-// GetUsers 	godoc
-// @Summary 	Получение списка пользователей
-// @Desctiption Просмотр списка пользователей с опциональной пагинацией
-// @Tags 		users
-// @Produce 	json
-// @Param 		limit query int false							"Количество получаемых пользователей"
-// @Param 		offset query int false 							"Смещение списка пользователей"
-// @Success 	200 {object} GetUsersResponse					"Список пользователей"
-// @Failure 	400 {object} core_http_response.ErrorResponse 	"Bad request"
-// @Failure 	500 {object} core_http_response.ErrorResponse 	"Internal server error"
-// @Router 	/users [get]
+// GetUsers 		godoc
+// @Summary 		Получение списка пользователей
+// @Desctiption 	Просмотр списка пользователей с опциональной пагинацией
+// @Tags 			users
+// @Produce 		json
+// @Param 			limit 	query int false							"Количество получаемых пользователей"
+// @Param 			offset 	query int false 						"Смещение списка пользователей"
+// @Success 		200 {object} GetUsersResponse					"Список пользователей"
+// @Failure 		400 {object} core_http_response.ErrorResponse 	"Bad request"
+// @Failure 		500 {object} core_http_response.ErrorResponse 	"Internal server error"
+// @Router 			/users [get]
 func (h *UsersHTTPHandler) GetUsers(rw http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	logger := core_logger.FromContext(ctx)

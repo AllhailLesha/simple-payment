@@ -10,6 +10,19 @@ import (
 
 type GetWalletsResponse []WalletDTOResponse
 
+// GetWallets 		  godoc
+// @Summary           Получить список кошельков
+// @Description       Получает список кошельков пользователя с поддержкой пагинации (limit, offset). Параметр user_id обязателен
+// @Tags              wallets
+// @Accept            json
+// @Produce           json
+// @Param             user_id 	query uuid.UUID                    true		"ID пользователя"
+// @Param             limit 	query int                          false	"Лимит записей"
+// @Param             offset 	query int                          false	"Смещение записей"
+// @Success           200 {array} WalletDTOResponse                     	"Список кошельков"
+// @Failure           400 {object} core_http_response.ErrorResponse     	"Ошибка валидации запроса"
+// @Failure           500 {object} core_http_response.ErrorResponse     	"Внутренняя ошибка сервера"
+// @Router            /wallets [get]
 func (h *WalletsHTTPHandler) GetWallets(rw http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	logger := core_logger.FromContext(ctx)

@@ -24,7 +24,7 @@ make help
 ## Архитектура
 
 Проект построен на **чистой архитектуре**
-Каждая из фич (`users`, `wallets`, `transactions`) разделены на три слоя:
+Каждая из фич (`users`, `wallets`, `transactions`, `ledger`) разделены на три слоя:
 
 ```
 Transport (HTTP Handler)
@@ -47,7 +47,7 @@ Domain (Core)
 - `UsersService` интерфейс живёт в пакете `users_transport_http` — транспорт владеет контрактом
 - `domain` не импортирует ни один другой внутренний пакет — он полностью независим
 
-**Dependency Injection** (ручная инъекция зависимостей) реализован в `cmd/todoapp/main.go`:
+**Dependency Injection** (ручная инъекция зависимостей) реализован в `cmd/payment/main.go`:
 ```
 Repository → Service → HTTP Handler
 ```
@@ -66,7 +66,7 @@ Repository → Service → HTTP Handler
 │   │   ├── errors/              # Sentinel-ошибки: ErrNotFound, ErrConflict, ErrInvalidArgument
 │   │   ├── logger/              # Структурированный логгер (zap) + паттерн «logger in context»
 │   │   └── repository/
-│   │       └── postgres/pool/   # Интерфейс пула + реализация на pgx
+│   │       └── postgres-pool/   # Интерфейс пула + реализация на pgx
 │   │   └── transport/http/
 │   │       ├── middleware/      # CORS, RequestID, Logger, Trace, Panic
 │   │       ├── request/         # Хелперы: декодирование тела, path/query параметры
@@ -75,6 +75,7 @@ Repository → Service → HTTP Handler
 │   │       └── types/           # Nullable[T] с UnmarshalJSON для PATCH-запросов
 │   └── features/                # Бизнес-фичи приложения
 │       ├── users/               # CRUD пользователей
+|       ├── ledger/              # Операции связанные с историей переводов по счетам
 │       ├── wallet/              # CRUD кошельков
 │       └── transactions/        # Операции переводов
 ├── migrations/                  # SQL-миграции (golang-migrate)
@@ -109,21 +110,13 @@ make migrate-up
 make env-port-forward
 
 # 6. Запустить локально приложение
-make payment-run
+make app-run
 ```
 
 После запуска:
 - Главная страница: `http://127.0.0.1:5050/`
 - Swagger UI: `http://127.0.0.1:5050/swagger/`
 - API доступен на `http://127.0.0.1:5050/api/v1/`
-
-## Деплой
-
-```bash
-make env-up
-make migrate-up
-make todoapp-deploy
-```
 
 ---
 

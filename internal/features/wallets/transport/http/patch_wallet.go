@@ -13,10 +13,10 @@ import (
 )
 
 type PatchWalletRequest struct {
-	Name     core_http_types.Nullable[string]                   `json:"name"`
-	Balance  core_http_types.Nullable[int64]                    `json:"balance"`
-	Currency core_http_types.Nullable[string]                   `json:"currency"`
-	Status   core_http_types.Nullable[core_domain.WalletStatus] `json:"status"`
+	Name     core_http_types.Nullable[string]                   `json:"name" swaggertype:"string" example:"Кошелек для Денег"`
+	Balance  core_http_types.Nullable[int64]                    `json:"balance" swaggertype:"int" example:"100"`
+	Currency core_http_types.Nullable[string]                   `json:"currency" swaggertype:"string" example:"USD"`
+	Status   core_http_types.Nullable[core_domain.WalletStatus] `json:"status" swaggertype:"string" example:"active|closed|frozen"`
 }
 
 type PatchWalletResponse WalletDTOResponse
@@ -76,6 +76,19 @@ func (p *PatchWalletRequest) Validate() error {
 	return nil
 }
 
+// PatchWallet 		  godoc
+// @Summary           Обновить кошелек
+// @Description       Частичное обновление данных кошелька (имя, баланс, валюта, статус). Валидация данных выполняется на основе предоставленных полей
+// @Tags              wallets
+// @Accept            json
+// @Produce           json
+// @Param             request body PatchWalletRequest               true	"Тело запроса"
+// @Success           200 {object} PatchWalletResponse                  	"Обновленный кошелек"
+// @Failure           400 {object} core_http_response.ErrorResponse     	"Ошибка валидации запроса"
+// @Failure           404 {object} core_http_response.ErrorResponse     	"Ресурс не найден"
+// @Failure           409 {object} core_http_response.ErrorResponse     	"Конфликт данных"
+// @Failure           500 {object} core_http_response.ErrorResponse     	"Внутренняя ошибка сервера"
+// @Router            /wallets/{id} [patch]
 func (h *WalletsHTTPHandler) PatchWallet(rw http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	logger := core_logger.FromContext(ctx)

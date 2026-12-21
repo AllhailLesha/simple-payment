@@ -12,7 +12,7 @@ import (
 )
 
 type PatchUserRequest struct {
-	Name core_http_types.Nullable[string] `json:"name"`
+	Name core_http_types.Nullable[string] `json:"name" swaggertype:"string" example:"Alice"`
 }
 
 func (p *PatchUserRequest) Validate() error {
@@ -45,12 +45,12 @@ type PatchUserResponse UserDTOResponse
 // @Tags 			users
 // @Accept 			json
 // @Produce 		json
-// @Param 			request body PatchUserRequest	true			"PatchUser Тело запроса"
-// @Param 			id path string true								"ID изменяемого пользователя"
-// @Success 		200 {object} PatchUserResponse					"Успешно измененный пользатель"
-// @Failure			400 {object} core_http_response.ErrorResponse	"Bad request"
-// @Failure 		404	{object} core_http_response.ErrorResponse	"Not Found"
-// @Failure 		500 {object} core_http_response.ErrorResponse	"Internal server error"
+// @Param 			request body PatchUserRequest					true	"PatchUser Тело запроса"
+// @Param 			id path uuid.UUID								true	"ID изменяемого пользователя"
+// @Success 		200 {object} PatchUserResponse							"Успешно измененный пользатель"
+// @Failure			400 {object} core_http_response.ErrorResponse			"Bad request"
+// @Failure 		404	{object} core_http_response.ErrorResponse			"Not Found"
+// @Failure 		500 {object} core_http_response.ErrorResponse			"Internal server error"
 // @Router			/users/{id} [patch]
 func (h *UsersHTTPHandler) PatchUser(rw http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()

@@ -9,6 +9,17 @@ import (
 
 type GetTransactionResponse DTOTransactionResponse
 
+// GetTransaction 		godoc
+// @Summary 			Получение транзакции
+// @Description 		Получение детальной информации о конкретной транзакции по её идентификатору
+// @Tags 		    	transactions
+// @Accept 		  		json
+// @Produce 	    	json
+// @Param 		    	id path uuid.UUID                            	true	"ID транзакции"
+// @Success 	    	200 {object} GetTransactionResponse						"Детальная информация о транзакции"
+// @Failure 	    	400 {object} core_http_response.ErrorResponse			"Bad Request"
+// @Failure 	    	500 {object} core_http_response.ErrorResponse			"Internal server error"
+// @Router 		    	/transactions/{id} [get]
 func (h *TransactionsHTTPHandler) GetTransaction(
 	rw http.ResponseWriter,
 	r *http.Request,

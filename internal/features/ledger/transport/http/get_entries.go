@@ -9,6 +9,20 @@ import (
 
 type GetLedgerEntriesResponse []DTOLedgerEntryResponse
 
+// GetLedgerEntries 	godoc
+// @Summary 			Получение записей реестра
+// @Description 		Получение списка записей реестра с фильтрацией по ID кошелька или ID транзакции, а также с пагинацией
+// @Tags 		    	ledger
+// @Accept 		  		json
+// @Produce 	      	json
+// @Param 		    	wallet_id 		query uuid.UUID						false	"ID кошелька"
+// @Param 		    	transaction_id 	query uuid.UUID						false	"ID транзакции"
+// @Param 		    	limit 			query int							false	"Лимит записей"
+// @Param 		    	offset 			query int							false	"Смещение записей"
+// @Success 	      	200 {object} DTOLedgerEntryResponse							"Список записей реестра"
+// @Failure 	      	400 {object} core_http_response.ErrorResponse				"Bad Request"
+// @Failure 	      	500 {object} core_http_response.ErrorResponse				"Internal server error"
+// @Router		    	/ledger [get]
 func (h *LedgerHTTPHandler) GetLedgerEntries(
 	rw http.ResponseWriter,
 	r *http.Request,

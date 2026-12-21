@@ -9,7 +9,22 @@ import (
 
 type GetWalletResponse WalletDTOResponse
 
-func (h *WalletsHTTPHandler) GetWallet(rw http.ResponseWriter, r *http.Request) {
+// GetWallet 		  godoc
+// @Summary           Получить кошелек
+// @Description       Получает детальную информацию о кошельке по его уникальному идентификатору (UUID)
+// @Tags              wallets
+// @Accept            json
+// @Produce           json
+// @Param             id path uuid.UUID                            true		"ID кошелька"
+// @Success           200 {object} GetWalletResponse                   		"Детальная информация о кошельке"
+// @Failure           400 {object} core_http_response.ErrorResponse    		"Ошибка валидации запроса"
+// @Failure           404 {object} core_http_response.ErrorResponse    		"Ресурс не найден"
+// @Failure           500 {object} core_http_response.ErrorResponse    		"Внутренняя ошибка сервера"
+// @Router            /wallets/{id} [get]
+func (h *WalletsHTTPHandler) GetWallet(
+	rw http.ResponseWriter,
+	r *http.Request,
+) {
 	ctx := r.Context()
 	logger := core_logger.FromContext(ctx)
 	responseHandler := core_http_response.NewHTTPResponseHandler(logger, rw)

@@ -9,6 +9,17 @@ import (
 
 type GetLedgerEntryResponse DTOLedgerEntryResponse
 
+// GetLedgerEntry 		godoc
+// @Summary 			Получение записи реестра
+// @Description 		Получение детальной информации о конкретной записи реестра по её идентификатору
+// @Tags 		    	ledger
+// @Accept 		  		json
+// @Produce 	      	json
+// @Param 		    	id path uuid.UUID								true	"ID записи реестра"
+// @Success 	      	200 {object} GetLedgerEntryResponse						"Детальная информация о записи"
+// @Failure 	      	400 {object} core_http_response.ErrorResponse			"Bad Request"
+// @Failure 	      	500 {object} core_http_response.ErrorResponse			"Internal server error"
+// @Router 		    	/ledger/{id} [get]
 func (h *LedgerHTTPHandler) GetLedgerEntry(
 	rw http.ResponseWriter,
 	r *http.Request,
