@@ -1,5 +1,88 @@
 basePath: /api/v1
 definitions:
+  internal_features_ledger_transport_http.DTOLedgerEntryResponse:
+    properties:
+      amount:
+        example: 1000
+        type: integer
+      created_at:
+        example: "2026-12-21T20:00:00Z"
+        type: string
+      id:
+        example: 9c7a2c4b-54c4-437e-ba79-a11e0cb164c0
+        type: string
+      transaction_id:
+        example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+        type: string
+      wallet_id:
+        example: 7d8e9f0a-1b2c-3d4e-5f6a-7b8c9d0e1f2a
+        type: string
+    type: object
+  internal_features_ledger_transport_http.GetLedgerEntryResponse:
+    properties:
+      amount:
+        example: 1000
+        type: integer
+      created_at:
+        example: "2026-12-21T20:00:00Z"
+        type: string
+      id:
+        example: 9c7a2c4b-54c4-437e-ba79-a11e0cb164c0
+        type: string
+      transaction_id:
+        example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+        type: string
+      wallet_id:
+        example: 7d8e9f0a-1b2c-3d4e-5f6a-7b8c9d0e1f2a
+        type: string
+    type: object
+  internal_features_transactions_transport_http.CreateTransactionRequest:
+    type: object
+  internal_features_transactions_transport_http.CreateTransactionResponse:
+    properties:
+      created_at:
+        example: "2026-12-21T20:00:00Z"
+        type: string
+      id:
+        example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+        type: string
+      idempotency_key:
+        example: a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d
+        type: string
+      title:
+        example: Payment for services
+        type: string
+    type: object
+  internal_features_transactions_transport_http.DTOTransactionResponse:
+    properties:
+      created_at:
+        example: "2026-12-21T20:00:00Z"
+        type: string
+      id:
+        example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+        type: string
+      idempotency_key:
+        example: a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d
+        type: string
+      title:
+        example: Payment for services
+        type: string
+    type: object
+  internal_features_transactions_transport_http.GetTransactionResponse:
+    properties:
+      created_at:
+        example: "2026-12-21T20:00:00Z"
+        type: string
+      id:
+        example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+        type: string
+      idempotency_key:
+        example: a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d
+        type: string
+      title:
+        example: Payment for services
+        type: string
+    type: object
   internal_features_users_transport_http.CreateUserRequest:
     properties:
       name:
@@ -41,7 +124,8 @@ definitions:
   internal_features_users_transport_http.PatchUserRequest:
     properties:
       name:
-        $ref: '#/definitions/simple-payment_internal_core_transport_http_types.Nullable-string'
+        example: Alice
+        type: string
     type: object
   internal_features_users_transport_http.PatchUserResponse:
     properties:
@@ -73,6 +157,143 @@ definitions:
         example: 1
         type: integer
     type: object
+  internal_features_wallets_transport_http.CreateWalletRequest:
+    properties:
+      currency:
+        maxLength: 3
+        minLength: 3
+        type: string
+      name:
+        maxLength: 100
+        minLength: 1
+        type: string
+      user_id:
+        type: string
+    required:
+    - user_id
+    type: object
+  internal_features_wallets_transport_http.CreateWalletResponse:
+    properties:
+      balance:
+        example: 5000
+        type: integer
+      created_at:
+        example: "2026-12-21T20:00:00Z"
+        type: string
+      currency:
+        example: RUB
+        type: string
+      id:
+        example: 7d8e9f0a-1b2c-3d4e-5f6a-7b8c9d0e1f2a
+        type: string
+      name:
+        example: Main Wallet
+        type: string
+      status:
+        example: active
+        type: string
+      updated_at:
+        example: "2026-12-21T20:05:00Z"
+        type: string
+      user_id:
+        example: c9d8e7f6-a5b4-4321-8765-0e9d8c7b6a54
+        type: string
+      version:
+        example: 1
+        type: integer
+    type: object
+  internal_features_wallets_transport_http.GetWalletResponse:
+    properties:
+      balance:
+        example: 5000
+        type: integer
+      created_at:
+        example: "2026-12-21T20:00:00Z"
+        type: string
+      currency:
+        example: RUB
+        type: string
+      id:
+        example: 7d8e9f0a-1b2c-3d4e-5f6a-7b8c9d0e1f2a
+        type: string
+      name:
+        example: Main Wallet
+        type: string
+      status:
+        example: active
+        type: string
+      updated_at:
+        example: "2026-12-21T20:05:00Z"
+        type: string
+      user_id:
+        example: c9d8e7f6-a5b4-4321-8765-0e9d8c7b6a54
+        type: string
+      version:
+        example: 1
+        type: integer
+    type: object
+  internal_features_wallets_transport_http.PatchWalletRequest:
+    type: object
+  internal_features_wallets_transport_http.PatchWalletResponse:
+    properties:
+      balance:
+        example: 5000
+        type: integer
+      created_at:
+        example: "2026-12-21T20:00:00Z"
+        type: string
+      currency:
+        example: RUB
+        type: string
+      id:
+        example: 7d8e9f0a-1b2c-3d4e-5f6a-7b8c9d0e1f2a
+        type: string
+      name:
+        example: Main Wallet
+        type: string
+      status:
+        example: active
+        type: string
+      updated_at:
+        example: "2026-12-21T20:05:00Z"
+        type: string
+      user_id:
+        example: c9d8e7f6-a5b4-4321-8765-0e9d8c7b6a54
+        type: string
+      version:
+        example: 1
+        type: integer
+    type: object
+  internal_features_wallets_transport_http.WalletDTOResponse:
+    properties:
+      balance:
+        example: 5000
+        type: integer
+      created_at:
+        example: "2026-12-21T20:00:00Z"
+        type: string
+      currency:
+        example: RUB
+        type: string
+      id:
+        example: 7d8e9f0a-1b2c-3d4e-5f6a-7b8c9d0e1f2a
+        type: string
+      name:
+        example: Main Wallet
+        type: string
+      status:
+        example: active
+        type: string
+      updated_at:
+        example: "2026-12-21T20:05:00Z"
+        type: string
+      user_id:
+        example: c9d8e7f6-a5b4-4321-8765-0e9d8c7b6a54
+        type: string
+      version:
+        example: 1
+        type: integer
+    type: object
   simple-payment_internal_core_transport_http_response.ErrorResponse:
     properties:
       error:
@@ -82,12 +303,17 @@ definitions:
         example: Full error message
         type: string
     type: object
-  simple-payment_internal_core_transport_http_types.Nullable-string:
+  simple-payment_internal_core_transport_http_types.LedgerEntry:
     properties:
-      set:
-        type: boolean
-      value:
+      amount:
+        example: 500
+        type: integer
+      wallet_id:
+        example: 9c7a2c4b-54c4-437e-ba79-a11e0cb164c0
         type: string
+    required:
+    - amount
+    - wallet_id
     type: object
 host: localhost:5050
 info:
@@ -95,15 +321,152 @@ info:
   title: Simple-payment on Golang
   version: "1.0"
 paths:
+  /ledger:
+    get:
+      consumes:
+      - application/json
+      description: Получение списка записей реестра с фильтрацией по ID кошелька или
+        ID транзакции, а также с пагинацией
+      parameters:
+      - description: Лимит записей
+        in: query
+        name: limit
+        type: integer
+      - description: Смещение записей
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Список записей реестра
+          schema:
+            $ref: '#/definitions/internal_features_ledger_transport_http.DTOLedgerEntryResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+      summary: Получение записей реестра
+      tags:
+      - ledger
+  /ledger/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Получение детальной информации о конкретной записи реестра по её
+        идентификатору
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Детальная информация о записи
+          schema:
+            $ref: '#/definitions/internal_features_ledger_transport_http.GetLedgerEntryResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+      summary: Получение записи реестра
+      tags:
+      - ledger
+  /transactions:
+    get:
+      consumes:
+      - application/json
+      description: Получение списка транзакций с пагинацией
+      parameters:
+      - description: Лимит записей
+        in: query
+        name: limit
+        type: integer
+      - description: Смещение записей
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Список транзакций
+          schema:
+            items:
+              $ref: '#/definitions/internal_features_transactions_transport_http.DTOTransactionResponse'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+      summary: Получение списка транзакций
+      tags:
+      - transactions
+    post:
+      consumes:
+      - application/json
+      description: Создание новой транзакции в системе с обязательным Idempotency-Key
+      parameters:
+      - description: Тело запроса
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_features_transactions_transport_http.CreateTransactionRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Успешно созданная транзакция
+          schema:
+            $ref: '#/definitions/internal_features_transactions_transport_http.CreateTransactionResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+      summary: Создание транзакции
+      tags:
+      - transactions
+  /transactions/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Получение детальной информации о конкретной транзакции по её идентификатору
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Детальная информация о транзакции
+          schema:
+            $ref: '#/definitions/internal_features_transactions_transport_http.GetTransactionResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+      summary: Получение транзакции
+      tags:
+      - transactions
   /users:
     delete:
       description: Удаление пользователя из платежной системы
-      parameters:
-      - description: ID удаляемого пользователя (формат -- UUID)
-        in: path
-        name: id
-        required: true
-        type: string
       responses:
         "204":
           description: Успешное удаление пользователя
@@ -184,12 +547,6 @@ paths:
   /users/{id}:
     get:
       description: Получение пользователя платежной системы по UUID
-      parameters:
-      - description: ID получаемого пользователя ( формат -- UUID )
-        in: path
-        name: id
-        required: true
-        type: string
       produces:
       - application/json
       responses:
@@ -223,11 +580,6 @@ paths:
         required: true
         schema:
           $ref: '#/definitions/internal_features_users_transport_http.PatchUserRequest'
-      - description: ID изменяемого пользователя
-        in: path
-        name: id
-        required: true
-        type: string
       produces:
       - application/json
       responses:
@@ -250,4 +602,159 @@ paths:
       summary: Изменение пользователя
       tags:
       - users
+  /wallets:
+    get:
+      consumes:
+      - application/json
+      description: Получает список кошельков пользователя с поддержкой пагинации (limit,
+        offset). Параметр user_id обязателен
+      parameters:
+      - description: Лимит записей
+        in: query
+        name: limit
+        type: integer
+      - description: Смещение записей
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Список кошельков
+          schema:
+            items:
+              $ref: '#/definitions/internal_features_wallets_transport_http.WalletDTOResponse'
+            type: array
+        "400":
+          description: Ошибка валидации запроса
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+        "500":
+          description: Внутренняя ошибка сервера
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+      summary: Получить список кошельков
+      tags:
+      - wallets
+    post:
+      consumes:
+      - application/json
+      description: Создает новый кошелек для пользователя. Поля name (1-100 символов)
+        и currency (3 символа, например "RUB") являются необязательными. UserId обязателен
+      parameters:
+      - description: Тело запроса
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_features_wallets_transport_http.CreateWalletRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Успешно создан кошелек
+          schema:
+            $ref: '#/definitions/internal_features_wallets_transport_http.CreateWalletResponse'
+        "400":
+          description: Ошибка валидации запроса
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+        "500":
+          description: Внутренняя ошибка сервера
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+      summary: Создать кошелек
+      tags:
+      - wallets
+  /wallets/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Удаляет кошелек по его уникальному идентификатору (UUID)
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Ошибка валидации запроса
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+        "404":
+          description: Ресурс не найден
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+        "500":
+          description: Внутренняя ошибка сервера
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+      summary: Удалить кошелек
+      tags:
+      - wallets
+    get:
+      consumes:
+      - application/json
+      description: Получает детальную информацию о кошельке по его уникальному идентификатору
+        (UUID)
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Детальная информация о кошельке
+          schema:
+            $ref: '#/definitions/internal_features_wallets_transport_http.GetWalletResponse'
+        "400":
+          description: Ошибка валидации запроса
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+        "404":
+          description: Ресурс не найден
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+        "500":
+          description: Внутренняя ошибка сервера
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+      summary: Получить кошелек
+      tags:
+      - wallets
+    patch:
+      consumes:
+      - application/json
+      description: Частичное обновление данных кошелька (имя, баланс, валюта, статус).
+        Валидация данных выполняется на основе предоставленных полей
+      parameters:
+      - description: Тело запроса
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_features_wallets_transport_http.PatchWalletRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Обновленный кошелек
+          schema:
+            $ref: '#/definitions/internal_features_wallets_transport_http.PatchWalletResponse'
+        "400":
+          description: Ошибка валидации запроса
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+        "404":
+          description: Ресурс не найден
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+        "409":
+          description: Конфликт данных
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+        "500":
+          description: Внутренняя ошибка сервера
+          schema:
+            $ref: '#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse'
+      summary: Обновить кошелек
+      tags:
+      - wallets
 swagger: "2.0"

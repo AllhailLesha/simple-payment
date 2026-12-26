@@ -8,6 +8,221 @@
     "host": "localhost:5050",
     "basePath": "/api/v1",
     "paths": {
+        "/ledger": {
+            "get": {
+                "description": "Получение списка записей реестра с фильтрацией по ID кошелька или ID транзакции, а также с пагинацией",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ledger"
+                ],
+                "summary": "Получение записей реестра",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Лимит записей",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Смещение записей",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Список записей реестра",
+                        "schema": {
+                            "$ref": "#/definitions/internal_features_ledger_transport_http.DTOLedgerEntryResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/ledger/{id}": {
+            "get": {
+                "description": "Получение детальной информации о конкретной записи реестра по её идентификатору",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "ledger"
+                ],
+                "summary": "Получение записи реестра",
+                "responses": {
+                    "200": {
+                        "description": "Детальная информация о записи",
+                        "schema": {
+                            "$ref": "#/definitions/internal_features_ledger_transport_http.GetLedgerEntryResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/transactions": {
+            "get": {
+                "description": "Получение списка транзакций с пагинацией",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "transactions"
+                ],
+                "summary": "Получение списка транзакций",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Лимит записей",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Смещение записей",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Список транзакций",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/internal_features_transactions_transport_http.DTOTransactionResponse"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "description": "Создание новой транзакции в системе с обязательным Idempotency-Key",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "transactions"
+                ],
+                "summary": "Создание транзакции",
+                "parameters": [
+                    {
+                        "description": "Тело запроса",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/internal_features_transactions_transport_http.CreateTransactionRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Успешно созданная транзакция",
+                        "schema": {
+                            "$ref": "#/definitions/internal_features_transactions_transport_http.CreateTransactionResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/transactions/{id}": {
+            "get": {
+                "description": "Получение детальной информации о конкретной транзакции по её идентификатору",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "transactions"
+                ],
+                "summary": "Получение транзакции",
+                "responses": {
+                    "200": {
+                        "description": "Детальная информация о транзакции",
+                        "schema": {
+                            "$ref": "#/definitions/internal_features_transactions_transport_http.GetTransactionResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
         "/users": {
             "get": {
                 "produces": [
@@ -105,15 +320,6 @@
                     "users"
                 ],
                 "summary": "Удалиние пользователя",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "ID удаляемого пользователя (формат -- UUID)",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
-                    }
-                ],
                 "responses": {
                     "204": {
                         "description": "Успешное удаление пользователя"
@@ -149,15 +355,6 @@
                     "users"
                 ],
                 "summary": "Получение пользователя",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "ID получаемого пользователя ( формат -- UUID )",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
-                    }
-                ],
                 "responses": {
                     "200": {
                         "description": "Пользователь успешно найден",
@@ -206,13 +403,6 @@
                         "schema": {
                             "$ref": "#/definitions/internal_features_users_transport_http.PatchUserRequest"
                         }
-                    },
-                    {
-                        "type": "string",
-                        "description": "ID изменяемого пользователя",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
                     }
                 ],
                 "responses": {
@@ -242,9 +432,354 @@
                     }
                 }
             }
+        },
+        "/wallets": {
+            "get": {
+                "description": "Получает список кошельков пользователя с поддержкой пагинации (limit, offset). Параметр user_id обязателен",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "wallets"
+                ],
+                "summary": "Получить список кошельков",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Лимит записей",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Смещение записей",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Список кошельков",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/internal_features_wallets_transport_http.WalletDTOResponse"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Ошибка валидации запроса",
+                        "schema": {
+                            "$ref": "#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Внутренняя ошибка сервера",
+                        "schema": {
+                            "$ref": "#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "description": "Создает новый кошелек для пользователя. Поля name (1-100 символов) и currency (3 символа, например \"RUB\") являются необязательными. UserId обязателен",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "wallets"
+                ],
+                "summary": "Создать кошелек",
+                "parameters": [
+                    {
+                        "description": "Тело запроса",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/internal_features_wallets_transport_http.CreateWalletRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Успешно создан кошелек",
+                        "schema": {
+                            "$ref": "#/definitions/internal_features_wallets_transport_http.CreateWalletResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Ошибка валидации запроса",
+                        "schema": {
+                            "$ref": "#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Внутренняя ошибка сервера",
+                        "schema": {
+                            "$ref": "#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/wallets/{id}": {
+            "get": {
+                "description": "Получает детальную информацию о кошельке по его уникальному идентификатору (UUID)",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "wallets"
+                ],
+                "summary": "Получить кошелек",
+                "responses": {
+                    "200": {
+                        "description": "Детальная информация о кошельке",
+                        "schema": {
+                            "$ref": "#/definitions/internal_features_wallets_transport_http.GetWalletResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Ошибка валидации запроса",
+                        "schema": {
+                            "$ref": "#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Ресурс не найден",
+                        "schema": {
+                            "$ref": "#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Внутренняя ошибка сервера",
+                        "schema": {
+                            "$ref": "#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "description": "Удаляет кошелек по его уникальному идентификатору (UUID)",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "wallets"
+                ],
+                "summary": "Удалить кошелек",
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "400": {
+                        "description": "Ошибка валидации запроса",
+                        "schema": {
+                            "$ref": "#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Ресурс не найден",
+                        "schema": {
+                            "$ref": "#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Внутренняя ошибка сервера",
+                        "schema": {
+                            "$ref": "#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse"
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "description": "Частичное обновление данных кошелька (имя, баланс, валюта, статус). Валидация данных выполняется на основе предоставленных полей",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "wallets"
+                ],
+                "summary": "Обновить кошелек",
+                "parameters": [
+                    {
+                        "description": "Тело запроса",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/internal_features_wallets_transport_http.PatchWalletRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Обновленный кошелек",
+                        "schema": {
+                            "$ref": "#/definitions/internal_features_wallets_transport_http.PatchWalletResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Ошибка валидации запроса",
+                        "schema": {
+                            "$ref": "#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Ресурс не найден",
+                        "schema": {
+                            "$ref": "#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Конфликт данных",
+                        "schema": {
+                            "$ref": "#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Внутренняя ошибка сервера",
+                        "schema": {
+                            "$ref": "#/definitions/simple-payment_internal_core_transport_http_response.ErrorResponse"
+                        }
+                    }
+                }
+            }
         }
     },
     "definitions": {
+        "internal_features_ledger_transport_http.DTOLedgerEntryResponse": {
+            "type": "object",
+            "properties": {
+                "amount": {
+                    "type": "integer",
+                    "example": 1000
+                },
+                "created_at": {
+                    "type": "string",
+                    "example": "2026-12-21T20:00:00Z"
+                },
+                "id": {
+                    "type": "string",
+                    "example": "9c7a2c4b-54c4-437e-ba79-a11e0cb164c0"
+                },
+                "transaction_id": {
+                    "type": "string",
+                    "example": "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+                },
+                "wallet_id": {
+                    "type": "string",
+                    "example": "7d8e9f0a-1b2c-3d4e-5f6a-7b8c9d0e1f2a"
+                }
+            }
+        },
+        "internal_features_ledger_transport_http.GetLedgerEntryResponse": {
+            "type": "object",
+            "properties": {
+                "amount": {
+                    "type": "integer",
+                    "example": 1000
+                },
+                "created_at": {
+                    "type": "string",
+                    "example": "2026-12-21T20:00:00Z"
+                },
+                "id": {
+                    "type": "string",
+                    "example": "9c7a2c4b-54c4-437e-ba79-a11e0cb164c0"
+                },
+                "transaction_id": {
+                    "type": "string",
+                    "example": "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+                },
+                "wallet_id": {
+                    "type": "string",
+                    "example": "7d8e9f0a-1b2c-3d4e-5f6a-7b8c9d0e1f2a"
+                }
+            }
+        },
+        "internal_features_transactions_transport_http.CreateTransactionRequest": {
+            "type": "object"
+        },
+        "internal_features_transactions_transport_http.CreateTransactionResponse": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "type": "string",
+                    "example": "2026-12-21T20:00:00Z"
+                },
+                "id": {
+                    "type": "string",
+                    "example": "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+                },
+                "idempotency_key": {
+                    "type": "string",
+                    "example": "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d"
+                },
+                "title": {
+                    "type": "string",
+                    "example": "Payment for services"
+                }
+            }
+        },
+        "internal_features_transactions_transport_http.DTOTransactionResponse": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "type": "string",
+                    "example": "2026-12-21T20:00:00Z"
+                },
+                "id": {
+                    "type": "string",
+                    "example": "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+                },
+                "idempotency_key": {
+                    "type": "string",
+                    "example": "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d"
+                },
+                "title": {
+                    "type": "string",
+                    "example": "Payment for services"
+                }
+            }
+        },
+        "internal_features_transactions_transport_http.GetTransactionResponse": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "type": "string",
+                    "example": "2026-12-21T20:00:00Z"
+                },
+                "id": {
+                    "type": "string",
+                    "example": "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+                },
+                "idempotency_key": {
+                    "type": "string",
+                    "example": "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d"
+                },
+                "title": {
+                    "type": "string",
+                    "example": "Payment for services"
+                }
+            }
+        },
         "internal_features_users_transport_http.CreateUserRequest": {
             "type": "object",
             "required": [
@@ -303,7 +838,8 @@
             "type": "object",
             "properties": {
                 "name": {
-                    "$ref": "#/definitions/simple-payment_internal_core_transport_http_types.Nullable-string"
+                    "type": "string",
+                    "example": "Alice"
                 }
             }
         },
@@ -349,6 +885,194 @@
                 }
             }
         },
+        "internal_features_wallets_transport_http.CreateWalletRequest": {
+            "type": "object",
+            "required": [
+                "user_id"
+            ],
+            "properties": {
+                "currency": {
+                    "type": "string",
+                    "maxLength": 3,
+                    "minLength": 3
+                },
+                "name": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "minLength": 1
+                },
+                "user_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "internal_features_wallets_transport_http.CreateWalletResponse": {
+            "type": "object",
+            "properties": {
+                "balance": {
+                    "type": "integer",
+                    "example": 5000
+                },
+                "created_at": {
+                    "type": "string",
+                    "example": "2026-12-21T20:00:00Z"
+                },
+                "currency": {
+                    "type": "string",
+                    "example": "RUB"
+                },
+                "id": {
+                    "type": "string",
+                    "example": "7d8e9f0a-1b2c-3d4e-5f6a-7b8c9d0e1f2a"
+                },
+                "name": {
+                    "type": "string",
+                    "example": "Main Wallet"
+                },
+                "status": {
+                    "type": "string",
+                    "example": "active"
+                },
+                "updated_at": {
+                    "type": "string",
+                    "example": "2026-12-21T20:05:00Z"
+                },
+                "user_id": {
+                    "type": "string",
+                    "example": "c9d8e7f6-a5b4-4321-8765-0e9d8c7b6a54"
+                },
+                "version": {
+                    "type": "integer",
+                    "example": 1
+                }
+            }
+        },
+        "internal_features_wallets_transport_http.GetWalletResponse": {
+            "type": "object",
+            "properties": {
+                "balance": {
+                    "type": "integer",
+                    "example": 5000
+                },
+                "created_at": {
+                    "type": "string",
+                    "example": "2026-12-21T20:00:00Z"
+                },
+                "currency": {
+                    "type": "string",
+                    "example": "RUB"
+                },
+                "id": {
+                    "type": "string",
+                    "example": "7d8e9f0a-1b2c-3d4e-5f6a-7b8c9d0e1f2a"
+                },
+                "name": {
+                    "type": "string",
+                    "example": "Main Wallet"
+                },
+                "status": {
+                    "type": "string",
+                    "example": "active"
+                },
+                "updated_at": {
+                    "type": "string",
+                    "example": "2026-12-21T20:05:00Z"
+                },
+                "user_id": {
+                    "type": "string",
+                    "example": "c9d8e7f6-a5b4-4321-8765-0e9d8c7b6a54"
+                },
+                "version": {
+                    "type": "integer",
+                    "example": 1
+                }
+            }
+        },
+        "internal_features_wallets_transport_http.PatchWalletRequest": {
+            "type": "object"
+        },
+        "internal_features_wallets_transport_http.PatchWalletResponse": {
+            "type": "object",
+            "properties": {
+                "balance": {
+                    "type": "integer",
+                    "example": 5000
+                },
+                "created_at": {
+                    "type": "string",
+                    "example": "2026-12-21T20:00:00Z"
+                },
+                "currency": {
+                    "type": "string",
+                    "example": "RUB"
+                },
+                "id": {
+                    "type": "string",
+                    "example": "7d8e9f0a-1b2c-3d4e-5f6a-7b8c9d0e1f2a"
+                },
+                "name": {
+                    "type": "string",
+                    "example": "Main Wallet"
+                },
+                "status": {
+                    "type": "string",
+                    "example": "active"
+                },
+                "updated_at": {
+                    "type": "string",
+                    "example": "2026-12-21T20:05:00Z"
+                },
+                "user_id": {
+                    "type": "string",
+                    "example": "c9d8e7f6-a5b4-4321-8765-0e9d8c7b6a54"
+                },
+                "version": {
+                    "type": "integer",
+                    "example": 1
+                }
+            }
+        },
+        "internal_features_wallets_transport_http.WalletDTOResponse": {
+            "type": "object",
+            "properties": {
+                "balance": {
+                    "type": "integer",
+                    "example": 5000
+                },
+                "created_at": {
+                    "type": "string",
+                    "example": "2026-12-21T20:00:00Z"
+                },
+                "currency": {
+                    "type": "string",
+                    "example": "RUB"
+                },
+                "id": {
+                    "type": "string",
+                    "example": "7d8e9f0a-1b2c-3d4e-5f6a-7b8c9d0e1f2a"
+                },
+                "name": {
+                    "type": "string",
+                    "example": "Main Wallet"
+                },
+                "status": {
+                    "type": "string",
+                    "example": "active"
+                },
+                "updated_at": {
+                    "type": "string",
+                    "example": "2026-12-21T20:05:00Z"
+                },
+                "user_id": {
+                    "type": "string",
+                    "example": "c9d8e7f6-a5b4-4321-8765-0e9d8c7b6a54"
+                },
+                "version": {
+                    "type": "integer",
+                    "example": 1
+                }
+            }
+        },
         "simple-payment_internal_core_transport_http_response.ErrorResponse": {
             "type": "object",
             "properties": {
@@ -362,14 +1086,20 @@
                 }
             }
         },
-        "simple-payment_internal_core_transport_http_types.Nullable-string": {
+        "simple-payment_internal_core_transport_http_types.LedgerEntry": {
             "type": "object",
+            "required": [
+                "amount",
+                "wallet_id"
+            ],
             "properties": {
-                "set": {
-                    "type": "boolean"
+                "amount": {
+                    "type": "integer",
+                    "example": 500
                 },
-                "value": {
-                    "type": "string"
+                "wallet_id": {
+                    "type": "string",
+                    "example": "9c7a2c4b-54c4-437e-ba79-a11e0cb164c0"
                 }
             }
         }
